@@ -32,19 +32,30 @@
     return sbClient;
   }
 
+  function escHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
   function validateDonationAmount(raw) {
     if (raw === '' || raw === null || raw === undefined) {
       return { ok: false, error: 'Please enter a donation amount.' };
     }
     var num = Number(raw);
+    var minA = Number(state.settings.minAmount) || 5;
+    var maxA = Number(state.settings.maxAmount) || 10000;
     if (!Number.isFinite(num) || num <= 0) {
-      return { ok: false, error: 'Minimum donation amount is ₹5.' };
+      return { ok: false, error: 'Minimum donation amount is ₹' + minA + '.' };
     }
-    if (num < 5) {
-      return { ok: false, error: 'Minimum donation amount is ₹5.' };
+    if (num < minA) {
+      return { ok: false, error: 'Minimum donation amount is ₹' + minA + '.' };
     }
-    if (num > 10000) {
-      return { ok: false, error: 'Maximum donation amount per transaction is ₹10,000.' };
+    if (num > maxA) {
+      return { ok: false, error: 'Maximum donation amount per transaction is ₹' + maxA.toLocaleString('en-IN') + '.' };
     }
     return { ok: true, amount: Math.round(num) };
   }
@@ -324,7 +335,17 @@
         var uri = buildUpiUri(state.currentTx.amount, state.currentTx.txRef);
         navigator.clipboard?.writeText(uri);
         copyDetailsBtn.textContent = '✓ Copied Link';
-        setTimeout(function () { copyDetailsBtn.textContent = '🔗 Copy Payment Details'; }, 2000);
+        setTimeout(function () { copyDetailsBtn.textContent = '🔗 Copy Payment Link'; }, 2000);
+      });
+    }
+
+    var copyTxBtn = document.getElementById('btn-copy-txid');
+    if (copyTxBtn) {
+      copyTxBtn.addEventListener('click', function () {
+        if (!state.currentTx) return;
+        navigator.clipboard?.writeText(state.currentTx.txRef);
+        copyTxBtn.textContent = '✓ Copied ID';
+        setTimeout(function () { copyTxBtn.textContent = '🆔 Copy Transaction ID'; }, 2000);
       });
     }
 
@@ -431,12 +452,21 @@
           resEl.innerHTML = '<span style="color:var(--danger);">No donation record found for that reference.</span>';
         } else {
           resEl.innerHTML = '<div style="padding:10px 14px;border-radius:12px;background:var(--bg-secondary);border:1px solid var(--border);">' +
-            '<strong>' + found.txRef + '</strong> &bull; ₹' + Number(found.amount).toLocaleString('en-IN') +
-            ' &bull; Status: <strong style="color:var(--accent-secondary);">' + found.status + '</strong></div>';
+            '<strong>' + escHtml(found.txRef) + '</strong> &bull; ₹' + Number(found.amount).toLocaleString('en-IN') +
+            ' &bull; Status: <strong style="color:var(--accent-secondary);">' + escHtml(found.status) + '</strong></div>';
         }
       });
     }
 
-    fetchLedgerAndSettings();
+    fetchLedgerAndSettings().then(function () {
+      try {
+        var txParam = new URLSearchParams(window.location.search).get('tx');
+        if (txParam) {
+          var lInput = document.getElementById('lookup-tx-input');
+          if (lInput) lInput.value = txParam;
+          document.getElementById('btn-lookup-tx')?.click();
+        }
+      } catch (e) {}
+    });
   });
 })();
