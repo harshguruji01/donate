@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donate &amp; Support HarshGuruJi | Secure UPI Donations</title>
+  <meta name="description" content="Support HarshGuruJi through a simple UPI donation. Choose any amount between ₹5 and ₹10,000 per transaction. No account or registration required." />
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="donate.css" />
+  <link rel="stylesheet" href="loading-lines.css" />
+</head>
+<body>
+  <div class="don-ambient"></div>
+
+  <!-- Minimal Brand Header (No Top Navigation Menu) -->
+  <header class="don-header">
+    <div class="don-header-inner">
+      <div class="don-brand">
+        <img src="logo.svg" alt="Support HarshGuruJi Logo" />
+        <div>
+          <div class="don-brand-title">Support HarshGuruJi</div>
+          <div class="don-brand-sub">Direct UPI Contributions &bull; No Login Required</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button type="button" id="don-theme-toggle" class="don-btn" style="min-height:38px;padding:0 14px;font-size:0.8rem;" aria-label="Toggle Light/Dark Theme">
+          <span id="don-theme-icon">☀️</span>
+          <span id="don-theme-label">Light</span>
+        </button>
+        <a href="#donate-box" class="don-btn don-btn-primary" style="min-height:38px;padding:0 16px;font-size:0.82rem;">Donate Now</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="don-container">
+    <!-- Hero Section -->
+    <section class="don-hero">
+      <div class="don-hero-emblem">
+        <img src="logo.svg" alt="Helping Hand Heart Logo" style="width:52px;height:52px;" />
+      </div>
+      <div class="don-hero-badge">
+        <span>✨ Built by HarshGuruJi &bull; 100% Direct UPI Support</span>
+      </div>
+      <h1>Your Support Makes a Difference.</h1>
+      <p>Every contribution helps HarshGuruJi continue creating, improving, and building useful digital experiences. Your support keeps the journey moving forward.</p>
+      <div class="don-hero-cta">
+        <a href="#donate-box" class="don-btn don-btn-primary don-btn-lg">Donate Now &rarr;</a>
+        <a href="#why-support" class="don-btn don-btn-lg">Learn More</a>
+      </div>
+    </section>
+
+    <!-- Live Verified Statistics -->
+    <section aria-label="Verified Donation Statistics">
+      <div class="don-stats-grid">
+        <div class="don-stat-card">
+          <div class="don-stat-label">Total Verified Donations</div>
+          <div class="don-stat-val" id="stat-total-donations">0</div>
+          <div class="don-stat-sub" id="stat-total-sub">Verified community records</div>
+        </div>
+        <div class="don-stat-card">
+          <div class="don-stat-label">Total Amount Received</div>
+          <div class="don-stat-val" id="stat-total-amount">₹0</div>
+          <div class="don-stat-sub">Confirmed INR contributions</div>
+        </div>
+        <div class="don-stat-card">
+          <div class="don-stat-label">Successful Transactions</div>
+          <div class="don-stat-val" id="stat-success-tx">0</div>
+          <div class="don-stat-sub">Independent verified payments</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Donation Amount & Optional Info Section -->
+    <section id="donate-box" class="don-card" style="margin-bottom:32px;">
+      <div style="text-align:center;margin-bottom:20px;">
+        <h2 id="don-heading" style="margin:0 0 6px;font-size:1.6rem;font-weight:800;">Choose Your Donation Amount</h2>
+        <p id="don-subheading" style="margin:0;color:var(--text-secondary);font-size:0.92rem;">Every contribution matters. Choose an amount between ₹5 and ₹10,000 per transaction. Unlimited donations allowed, no account needed.</p>
+      </div>
+
+      <!-- Preset Amounts -->
+      <div class="don-amount-grid" id="don-preset-grid">
+        <button type="button" class="don-amt-btn" data-amt="5">₹5</button>
+        <button type="button" class="don-amt-btn" data-amt="10">₹10</button>
+        <button type="button" class="don-amt-btn" data-amt="25">₹25</button>
+        <button type="button" class="don-amt-btn" data-amt="50">₹50</button>
+        <button type="button" class="don-amt-btn active" data-amt="100">₹100</button>
+        <button type="button" class="don-amt-btn" data-amt="250">₹250</button>
+        <button type="button" class="don-amt-btn" data-amt="500">₹500</button>
+        <button type="button" class="don-amt-btn" data-amt="1000">₹1,000</button>
+        <button type="button" class="don-amt-btn" data-amt="2500">₹2,500</button>
+        <button type="button" class="don-amt-btn" data-amt="5000">₹5,000</button>
+        <button type="button" class="don-amt-btn" data-amt="10000">₹10,000</button>
+      </div>
+
+      <!-- Custom Amount -->
+      <div style="margin:18px 0;">
+        <label for="don-custom-amount" style="display:block;font-size:0.82rem;font-weight:700;color:var(--text-secondary);margin-bottom:6px;">Enter Your Own Amount (INR ₹5 – ₹10,000)</label>
+        <input type="number" id="don-custom-amount" class="don-input" min="5" max="10000" step="1" value="100" placeholder="Enter amount between ₹5 and ₹10,000" />
+        <div id="don-amount-error" style="color:var(--danger);font-size:0.8rem;font-weight:600;margin-top:6px;display:none;"></div>
+      </div>
+
+      <!-- Optional Donor Information -->
+      <div style="border-top:1px solid var(--border);padding-top:20px;margin-top:20px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+          <h3 style="margin:0;font-size:1rem;font-weight:700;">Optional Donor Information</h3>
+          <span style="font-size:0.75rem;color:var(--success);font-weight:600;">✓ 100% Optional — Skip anytime</span>
+        </div>
+        <div class="don-form-grid">
+          <div>
+            <label for="don-name" style="display:block;font-size:0.76rem;font-weight:600;color:var(--text-secondary);margin-bottom:5px;">Donor Name (optional)</label>
+            <input type="text" id="don-name" class="don-input" placeholder="Your name" />
+          </div>
+          <div>
+            <label for="don-email" style="display:block;font-size:0.76rem;font-weight:600;color:var(--text-secondary);margin-bottom:5px;">Email Address (optional)</label>
+            <input type="email" id="don-email" class="don-input" placeholder="you@example.com" />
+          </div>
+          <div>
+            <label for="don-phone" style="display:block;font-size:0.76rem;font-weight:600;color:var(--text-secondary);margin-bottom:5px;">Phone Number (optional)</label>
+            <input type="tel" id="don-phone" class="don-input" placeholder="+91 ..." />
+          </div>
+          <div style="display:flex;align-items:center;padding-top:20px;">
+            <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.84rem;font-weight:600;cursor:pointer;">
+              <input type="checkbox" id="don-anonymous" style="width:18px;height:18px;accent-color:var(--accent-primary);" />
+              <span>Make my donation publicly anonymous</span>
+            </label>
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <label for="don-message" style="display:block;font-size:0.76rem;font-weight:600;color:var(--text-secondary);margin-bottom:5px;">Message for HarshGuruJi (optional)</label>
+          <textarea id="don-message" class="don-textarea" placeholder="Leave an encouraging note for HarshGuruJi..."></textarea>
+        </div>
+      </div>
+
+      <div style="margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
+        <div>
+          <span style="font-size:0.8rem;color:var(--text-secondary);">Selected Donation:</span>
+          <strong id="don-selected-display" style="font-size:1.4rem;margin-left:6px;color:var(--accent-secondary);">₹100</strong>
+        </div>
+        <button type="button" id="don-continue-btn" class="don-btn don-btn-primary don-btn-lg">
+          <span>Continue to Payment &rarr;</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Dynamic Payment & QR Workspace -->
+    <section id="don-payment-section" class="don-card don-hidden" style="margin-bottom:32px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:22px;">
+        <div>
+          <span id="pay-status-badge" style="display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(36,185,255,0.16);color:var(--accent-secondary);font-size:0.75rem;font-weight:700;">Awaiting Payment</span>
+          <h2 style="margin:6px 0 0;font-size:1.4rem;font-weight:800;">Complete Your UPI Donation</h2>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:0.74rem;color:var(--text-secondary);">Transaction Ref</div>
+          <div id="pay-tx-ref" style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;font-weight:700;color:var(--accent-secondary);">—</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:start;">
+        <!-- QR Side -->
+        <div style="text-align:center;">
+          <div class="don-qr-box">
+            <img id="pay-qr-img" src="" alt="Dynamic UPI Donation QR Code" />
+            <div style="margin-top:10px;color:#0F172A;font-size:0.86rem;font-weight:800;" id="pay-qr-caption">Pay ₹100 to HarshGuruJi</div>
+          </div>
+          <p style="font-size:0.8rem;color:var(--text-secondary);margin:12px 0 6px;">Scan using any supported UPI application.</p>
+          <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:8px;font-size:0.74rem;font-weight:700;color:var(--text-main);">
+            <span style="padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--bg-secondary);">Google Pay</span>
+            <span style="padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--bg-secondary);">PhonePe</span>
+            <span style="padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--bg-secondary);">Paytm</span>
+            <span style="padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--bg-secondary);">BHIM</span>
+          </div>
+        </div>
+
+        <!-- Details & Instructions -->
+        <div>
+          <div style="background:var(--bg-secondary);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:16px;">
+            <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:0.86rem;">
+              <span style="color:var(--text-secondary);">Payee Name:</span>
+              <strong id="pay-payee-name">HarshGuruJi</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:0.86rem;">
+              <span style="color:var(--text-secondary);">UPI ID:</span>
+              <strong id="pay-upi-id" style="font-family:'JetBrains Mono',monospace;color:var(--accent-secondary);">7525912141@fam</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:0.86rem;">
+              <span style="color:var(--text-secondary);">Selected Amount:</span>
+              <strong id="pay-amount-display" style="color:var(--success);font-size:1.05rem;">₹100</strong>
+            </div>
+          </div>
+
+          <div class="don-pay-actions" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+            <a id="btn-open-upi" href="#" class="don-btn don-btn-primary">📱 Open UPI App</a>
+            <button type="button" id="btn-copy-upi" class="don-btn">📋 Copy UPI ID</button>
+            <button type="button" id="btn-copy-details" class="don-btn">🔗 Copy Payment Details</button>
+          </div>
+
+          <div style="background:rgba(242,164,59,0.1);border:1px solid rgba(242,164,59,0.35);border-radius:12px;padding:12px;font-size:0.78rem;color:#FDE68A;margin-bottom:14px;">
+            Please verify the recipient (<strong>HarshGuruJi</strong> / <strong>7525912141@fam</strong>) and amount in your UPI application before completing the payment.
+          </div>
+
+          <ol style="margin:0;padding-left:18px;font-size:0.8rem;color:var(--text-secondary);line-height:1.7;">
+            <li>Open your preferred UPI application.</li>
+            <li>Scan the QR code or use the Open UPI App button.</li>
+            <li>Verify the recipient details &amp; donation amount.</li>
+            <li>Complete the payment in your UPI app and return here.</li>
+            <li>Submit your UTR/reference number below for verification.</li>
+          </ol>
+
+          <div style="margin-top:16px;">
+            <button type="button" id="btn-completed-payment" class="don-btn don-btn-success" style="width:100%;">
+              ✓ I Have Completed Payment
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- UTR Submission Area -->
+      <div id="don-utr-box" class="don-hidden" style="margin-top:24px;padding-top:22px;border-top:1px solid var(--border);">
+        <h3 style="margin:0 0 6px;font-size:1.15rem;font-weight:800;">Have You Completed Your Donation?</h3>
+        <p style="margin:0 0 14px;font-size:0.84rem;color:var(--text-secondary);">Enter your 12-digit UTR / UPI Transaction Reference below. Duplicate UTRs are automatically blocked.</p>
+        <div class="don-form-grid">
+          <div>
+            <label for="don-utr-input" style="display:block;font-size:0.78rem;font-weight:700;color:var(--text-secondary);margin-bottom:5px;">UTR / UPI Transaction Reference *</label>
+            <input type="text" id="don-utr-input" class="don-input" placeholder="e.g. 412345678901" required />
+          </div>
+          <div>
+            <label for="don-screenshot-input" style="display:block;font-size:0.78rem;font-weight:700;color:var(--text-secondary);margin-bottom:5px;">Payment Screenshot (Optional)</label>
+            <input type="file" id="don-screenshot-input" accept="image/*" class="don-input" style="padding:8px;" />
+          </div>
+        </div>
+        <div id="don-utr-error" style="color:var(--danger);font-size:0.8rem;font-weight:600;margin-top:8px;display:none;"></div>
+        <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;">
+          <button type="button" id="btn-submit-utr" class="don-btn don-btn-primary">Submit for Verification</button>
+          <button type="button" id="btn-change-amount" class="don-btn">← Change Amount</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pending / Success Confirmation Screen -->
+    <section id="don-status-section" class="don-card don-hidden" style="text-align:center;margin-bottom:32px;">
+      <div id="status-icon-wrap" style="width:74px;height:74px;margin:0 auto 16px;border-radius:999px;background:rgba(23,201,139,0.16);border:2px solid var(--success);display:flex;align-items:center;justify-content:center;font-size:2rem;">⏳</div>
+      <h2 id="status-heading" style="margin:0 0 8px;font-size:1.75rem;font-weight:800;">Payment Details Submitted</h2>
+      <p id="status-message" style="margin:0 auto 20px;max-width:520px;color:var(--text-secondary);font-size:0.94rem;">Thank you! Your payment details have been submitted for verification.</p>
+      <div style="max-width:440px;margin:0 auto 22px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:16px;padding:16px;text-align:left;font-size:0.84rem;">
+        <div style="display:flex;justify-content:space-between;padding:5px 0;"><span style="color:var(--text-secondary);">Transaction Ref:</span><strong id="conf-tx-ref" style="font-family:'JetBrains Mono',monospace;">—</strong></div>
+        <div style="display:flex;justify-content:space-between;padding:5px 0;"><span style="color:var(--text-secondary);">Amount:</span><strong id="conf-amount" style="color:var(--success);">—</strong></div>
+        <div style="display:flex;justify-content:space-between;padding:5px 0;"><span style="color:var(--text-secondary);">Status:</span><strong id="conf-status">Pending Verification</strong></div>
+        <div style="display:flex;justify-content:space-between;padding:5px 0;"><span style="color:var(--text-secondary);">Date &amp; Time:</span><strong id="conf-time">—</strong></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
+        <button type="button" id="btn-refresh-tx-status" class="don-btn">↻ Check Verification Status</button>
+        <button type="button" id="btn-donate-again" class="don-btn don-btn-primary">Donate Again &rarr;</button>
+      </div>
+    </section>
+
+    <!-- Private Transaction Status Checker -->
+    <section class="don-card" style="margin-bottom:36px;">
+      <h3 style="margin:0 0 8px;font-size:1.1rem;font-weight:800;">Track Your Donation Status</h3>
+      <p style="margin:0 0 14px;font-size:0.84rem;color:var(--text-secondary);">Enter your Transaction Reference (e.g. <code>DON_...</code>) to check live verification status.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <input type="text" id="lookup-tx-input" class="don-input" style="flex:1 1 260px;" placeholder="Enter Transaction Reference (DON_...)" />
+        <button type="button" id="btn-lookup-tx" class="don-btn don-btn-primary">Check Status</button>
+      </div>
+      <div id="lookup-tx-result" style="margin-top:12px;font-size:0.84rem;"></div>
+    </section>
+
+    <!-- Why Your Support Matters -->
+    <section id="why-support" style="margin-bottom:20px;">
+      <div style="text-align:center;margin-bottom:20px;">
+        <h2 style="margin:0 0 6px;font-size:1.65rem;font-weight:800;">Why Your Support Matters</h2>
+        <p style="margin:0;color:var(--text-secondary);font-size:0.92rem;">Your contributions directly help HarshGuruJi maintain and grow free, helpful tools and digital platforms.</p>
+      </div>
+      <div class="don-why-grid">
+        <div class="don-card" style="padding:22px;">
+          <div style="font-size:1.8rem;margin-bottom:10px;">💻</div>
+          <h3 style="margin:0 0 6px;font-size:1.05rem;font-weight:700;">Support Development</h3>
+          <p style="margin:0;font-size:0.85rem;color:var(--text-secondary);">Helps cover server, database, and engineering efforts built by HarshGuruJi.</p>
+        </div>
+        <div class="don-card" style="padding:22px;">
+          <div style="font-size:1.8rem;margin-bottom:10px;">⚡</div>
+          <h3 style="margin:0 0 6px;font-size:1.05rem;font-weight:700;">Improve Digital Experiences</h3>
+          <p style="margin:0;font-size:0.85rem;color:var(--text-secondary);">Keeps learning hubs, stores, and community utilities fast, clean, and accessible.</p>
+        </div>
+        <div class="don-card" style="padding:22px;">
+          <div style="font-size:1.8rem;margin-bottom:10px;">🚀</div>
+          <h3 style="margin:0 0 6px;font-size:1.05rem;font-weight:700;">Help Future Projects Grow</h3>
+          <p style="margin:0;font-size:0.85rem;color:var(--text-secondary);">Encourages new open, helpful digital creations and continuous updates.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dedicated Multi-Column Footer -->
+  <footer class="don-footer">
+    <div class="don-footer-grid">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <img src="logo.svg" alt="Support HarshGuruJi Logo" style="width:34px;height:34px;" />
+          <strong style="font-size:1rem;">Support HarshGuruJi</strong>
+        </div>
+        <p style="margin:0;font-size:0.84rem;color:var(--text-secondary);line-height:1.6;">
+          Created and maintained by <strong>HarshGuruJi</strong>. Every UPI contribution goes directly to HarshGuruJi to support ongoing development and digital projects.
+        </p>
+      </div>
+      <div>
+        <h4 style="margin:0 0 10px;font-size:0.86rem;font-weight:800;">Platform</h4>
+        <ul style="list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:0.82rem;color:var(--text-secondary);">
+          <li><a href="https://webguruji.online/" style="color:inherit;text-decoration:none;">HarshGuruJi Home</a></li>
+          <li><a href="#donate-box" style="color:inherit;text-decoration:none;">Donate Now</a></li>
+          <li><a href="https://webguruji.online/about.html" style="color:inherit;text-decoration:none;">About HarshGuruJi</a></li>
+          <li><a href="https://webguruji.online/contact.html" style="color:inherit;text-decoration:none;">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="margin:0 0 10px;font-size:0.86rem;font-weight:800;">Payment Details</h4>
+        <ul style="list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:0.82rem;color:var(--text-secondary);">
+          <li>Payee: <strong style="color:var(--text-main);">HarshGuruJi</strong></li>
+          <li>UPI ID: <code style="color:var(--accent-secondary);">7525912141@fam</code></li>
+          <li>Accepted: UPI (₹5 – ₹10,000)</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="margin:0 0 10px;font-size:0.86rem;font-weight:800;">Legal</h4>
+        <ul style="list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:0.82rem;color:var(--text-secondary);">
+          <li><a href="https://webguruji.online/privacy-policy.html" style="color:inherit;text-decoration:none;">Privacy Policy</a></li>
+          <li><a href="https://webguruji.online/terms-and-conditions.html" style="color:inherit;text-decoration:none;">Terms &amp; Conditions</a></li>
+          <li><span>One-Time Voluntary Donation</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="don-footer-bottom">
+      <span>Made with care by <strong>HarshGuruJi</strong>.</span>
+      <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="don-btn" style="min-height:34px;padding:0 14px;font-size:0.78rem;">Back to Top ▲</button>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="donate.js"></script>
+  <script src="loading-lines.js" defer></script>
+  <script src="maintenance-guard.js" defer></script>
+</body>
+</html>

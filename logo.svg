@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="hgDonGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#775BFF"/>
+      <stop offset="55%" stop-color="#24B9FF"/>
+      <stop offset="100%" stop-color="#17C98B"/>
+    </linearGradient>
+  </defs>
+  <!-- Subtle upward growth arc -->
+  <path d="M12 40C12 24 22 14 38 14" stroke="url(#hgDonGrad)" stroke-width="3.2" stroke-linecap="round" opacity="0.45"/>
+  <path d="M35 9L41 14L35 19" stroke="url(#hgDonGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+  <!-- Heart representing support -->
+  <path d="M32 34C32 34 23 28.2 23 22.5C23 19.6 25.3 17.5 28 17.5C29.8 17.5 31.3 18.5 32 19.8C32.7 18.5 34.2 17.5 36 17.5C38.7 17.5 41 19.6 41 22.5C41 28.2 32 34 32 34Z" fill="url(#hgDonGrad)"/>
+  <!-- Abstract helping hand -->
+  <path d="M14 45.5L23.5 39.5C25.5 38.2 28 38.2 30.2 39.3L36.5 42.2C38.2 43 40.2 42.7 41.7 41.5L47.5 36.8C49 35.6 51.2 36 52.1 37.7C52.9 39.2 52.4 41.1 51 42.1L41.5 49.4C39.2 51.2 36.2 51.8 33.4 51L21 47.6L16.5 50.5" stroke="url(#hgDonGrad)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
