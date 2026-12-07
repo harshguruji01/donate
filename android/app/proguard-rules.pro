@@ -1,0 +1,1 @@
+-keep class online.webguruji.donate.** { *; }
