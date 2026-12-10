@@ -439,6 +439,111 @@
       });
     }
 
+    // Razorpay Instant Auto-Verify Donation
+    var rzpDonateBtn = document.getElementById('btn-razorpay-donate');
+    if (rzpDonateBtn) {
+      rzpDonateBtn.addEventListener('click', async function () {
+        if (!window.Razorpay) {
+          alert('Razorpay SDK is still loading. Please try again.');
+          return;
+        }
+        var v = validateDonationAmount(state.amount);
+        if (!v.ok) { alert(v.error); return; }
+
+        var origText = rzpDonateBtn.textContent;
+        rzpDonateBtn.disabled = true;
+        rzpDonateBtn.textContent = 'Creating Order...';
+
+        try {
+          var fnBase = SUPABASE_URL + '/functions/v1';
+          var orderRes = await fetch(fnBase + '/razorpay-create-order', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              apikey: SUPABASE_KEY,
+              Authorization: 'Bearer ' + SUPABASE_KEY
+            },
+            body: JSON.stringify({
+              purpose: 'donation',
+              amount: v.amount,
+              user_email: state.donorEmail || ''
+            })
+          });
+          var order = await orderRes.json();
+          if (!orderRes.ok || !order.order_id) {
+            throw new Error(order.error || 'Could not create Razorpay order');
+          }
+
+          var rzp = new window.Razorpay({
+            key: order.key_id,
+            amount: order.amount_paise,
+            currency: order.currency || 'INR',
+            name: 'Support HarshGuruJi',
+            description: 'Contribution of ₹' + v.amount,
+            order_id: order.order_id,
+            prefill: {
+              name: state.isAnonymous ? 'Anonymous' : (state.donorName || undefined),
+              email: state.donorEmail || undefined,
+              contact: state.donorPhone || undefined
+            },
+            theme: { color: '#775BFF' },
+            handler: async function (response) {
+              try {
+                var vRes = await fetch(fnBase + '/razorpay-verify-payment', {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/json',
+                    apikey: SUPABASE_KEY,
+                    Authorization: 'Bearer ' + SUPABASE_KEY
+                  },
+                  body: JSON.stringify({
+                    razorpay_order_id: response.razorpay_order_id,
+                    razorpay_payment_id: response.razorpay_payment_id,
+                    razorpay_signature: response.razorpay_signature,
+                    donor: {
+                      name: state.donorName,
+                      email: state.donorEmail,
+                      phone: state.donorPhone,
+                      message: state.message,
+                      is_anonymous: state.isAnonymous
+                    }
+                  })
+                });
+                var vData = await vRes.json();
+                if (vRes.ok && vData.verified) {
+                  await fetchLedgerAndSettings();
+                  document.getElementById('don-payment-section')?.classList.add('don-hidden');
+                  document.getElementById('don-status-section')?.classList.add('don-hidden');
+                  document.getElementById('don-success-section')?.classList.remove('don-hidden');
+                  var sAmt = document.getElementById('suc-amount');
+                  var sRef = document.getElementById('suc-ref');
+                  var sDt = document.getElementById('suc-date');
+                  if (sAmt) sAmt.textContent = '₹' + Number(v.amount).toLocaleString('en-IN');
+                  if (sRef) sRef.textContent = response.razorpay_payment_id;
+                  if (sDt) sDt.textContent = new Date().toLocaleString();
+                } else {
+                  alert(vData.error || 'Payment verification pending.');
+                }
+              } catch (err) {
+                alert('Verification error: ' + err.message);
+              }
+            },
+            modal: {
+              ondismiss: function () {
+                rzpDonateBtn.disabled = false;
+                rzpDonateBtn.textContent = origText;
+              }
+            }
+          });
+          rzp.open();
+        } catch (err) {
+          alert(err.message || 'Razorpay checkout failed.');
+          rzpDonateBtn.disabled = false;
+          rzpDonateBtn.textContent = origText;
+        }
+      });
+    }
+
     // Lookup by Transaction Reference
     var lookupBtn = document.getElementById('btn-lookup-tx');
     if (lookupBtn) {
