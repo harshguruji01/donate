@@ -11,7 +11,7 @@
   var THEME_KEY = 'hg_donate_theme';
 
   var DEFAULT_SETTINGS = {
-    upiId: '7525912141@fam',
+    upiId: '9839780675@fam',
     payeeName: 'HarshGuruJi',
     heading: 'Choose Your Donation Amount',
     description: 'Every contribution matters. Choose an amount between ₹5 and ₹10,000 per transaction. Unlimited donations allowed, no account needed.'
@@ -67,7 +67,7 @@
   }
 
   function buildUpiUri(amount, txRef) {
-    var upi = state.settings.upiId || '7525912141@fam';
+    var upi = state.settings.upiId || '9839780675@fam';
     var pn = state.settings.payeeName || 'HarshGuruJi';
     return 'upi://pay?pa=' + encodeURIComponent(upi) +
       '&pn=' + encodeURIComponent(pn) +
@@ -130,7 +130,7 @@
     if (h && state.settings.heading) h.textContent = state.settings.heading;
     if (d && state.settings.description) d.textContent = state.settings.description;
     if (pn) pn.textContent = state.settings.payeeName || 'HarshGuruJi';
-    if (upi) upi.textContent = state.settings.upiId || '7525912141@fam';
+    if (upi) upi.textContent = state.settings.upiId || '9839780675@fam';
   }
 
   function renderVerifiedStats() {
@@ -284,7 +284,7 @@
           var tx = {
             txRef: generateTxRef(),
             amount: check.amount,
-            upiId: state.settings.upiId || '7525912141@fam',
+            upiId: state.settings.upiId || '9839780675@fam',
             payeeName: state.settings.payeeName || 'HarshGuruJi',
             donorName: (document.getElementById('don-name')?.value || '').trim(),
             donorEmail: (document.getElementById('don-email')?.value || '').trim(),
@@ -322,7 +322,7 @@
     var copyUpiBtn = document.getElementById('btn-copy-upi');
     if (copyUpiBtn) {
       copyUpiBtn.addEventListener('click', function () {
-        navigator.clipboard?.writeText(state.settings.upiId || '7525912141@fam');
+        navigator.clipboard?.writeText(state.settings.upiId || '9839780675@fam');
         copyUpiBtn.textContent = '✓ Copied UPI ID';
         setTimeout(function () { copyUpiBtn.textContent = '📋 Copy UPI ID'; }, 2000);
       });
